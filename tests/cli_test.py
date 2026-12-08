@@ -33,3 +33,20 @@ def test_large_model_to_idm():
     assert result.exit_code == 0
     assert os.path.isfile(output_idm)
     os.remove(output_idm)
+
+
+def test_df_model_to_idm_template():
+    runner = CliRunner()
+    input_df_model = './tests/assets/simple_model.dfjson'
+    template_idm = './tests/assets/Template.idm'
+    output_idm = './tests/assets/simple_model.idm'
+
+    in_args = [
+        input_df_model, '--wall-thickness', '0',
+        '--template-idm', template_idm,
+        '--output-file', output_idm
+    ]
+    result = runner.invoke(model_to_idm_cli, in_args)
+    assert result.exit_code == 0
+    assert os.path.isfile(output_idm)
+    os.remove(output_idm)

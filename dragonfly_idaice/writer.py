@@ -8,7 +8,7 @@ from honeybee_idaice.writer import model_to_idm as hb_model_to_idm
 
 
 def model_to_idm(
-    model, name=None, folder=None, project_info=None,
+    model, name=None, folder=None, project_info=None, template_idm=None,
     use_multiplier=True, exclude_plenums=False,
     max_int_wall_thickness=0.4, max_adjacent_sub_face_dist=0.4,
     face_rename_format='{parent.display_name} - {type} - {cardinal_abbrev}',
@@ -27,6 +27,10 @@ def model_to_idm(
             and north_angle written into the IDM. If a weather file has been associated
             with the project_info, a .PRN file will be written from the EPW and
             will be referenced within the IDM. (Default: None).
+        template_idm: Optional path to an existing IDM file to be used as a starting
+            point for translation. When provided, content in the template IDM is
+            preserved and matching or new data from the Dragonfly model is added or
+            replaced without overwriting the template file. (Default: None).
         use_multiplier: Boolean to note whether the multipliers on each Building
             story will be passed along to the Room objects or if full geometry
             objects should be written for each repeated story in the
@@ -93,7 +97,7 @@ def model_to_idm(
     )[0]
     folder = folder if folder is not None else folders.default_simulation_folder
     return hb_model_to_idm(
-        hb_model, folder, name, project_info=project_info,
+        hb_model, folder, name, project_info=project_info, template_idm=template_idm,
         max_int_wall_thickness=max_int_wall_thickness,
         max_adjacent_sub_face_dist=max_adjacent_sub_face_dist
     )
