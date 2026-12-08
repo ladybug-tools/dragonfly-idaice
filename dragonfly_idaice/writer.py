@@ -80,8 +80,6 @@ def model_to_idm(
     """
     # ensure the model is in meters and no room names are longer than 30 characters
     model = model.duplicate()
-    if model.units != 'Meters':
-        model.convert_to_units('Meters')
     for room in model.room_2ds:
         room.display_name = readable_short_name(room.display_name)
     north_angle = project_info.north_angle if project_info else 0
