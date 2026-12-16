@@ -1,2 +1,2 @@
 dragonfly-core>=1.77.32
-honeybee-idaice==1.5.0
+honeybee-idaice==1.6.0
