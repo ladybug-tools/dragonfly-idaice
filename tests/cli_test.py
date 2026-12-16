@@ -14,7 +14,8 @@ def test_df_model_to_idm():
     in_args = [
         input_df_model, '--wall-thickness', '0',
         '--project-info', project_info,
-        '--output-file', output_idm
+        '--output-file', output_idm,
+        '--ida-ice-version', '5.1'
     ]
     result = runner.invoke(model_to_idm_cli, in_args)
     assert result.exit_code == 0
@@ -44,7 +45,8 @@ def test_df_model_to_idm_template():
     in_args = [
         input_df_model, '--wall-thickness', '0',
         '--template-idm', template_idm,
-        '--output-file', output_idm
+        '--output-file', output_idm,
+        '--ida-ice-version', '5.2'
     ]
     result = runner.invoke(model_to_idm_cli, in_args)
     assert result.exit_code == 0
