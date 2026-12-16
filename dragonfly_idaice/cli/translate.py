@@ -38,6 +38,12 @@ def translate():
     'replaced without overwriting the template file.', default=None, show_default=True,
     type=click.Path(exists=True, file_okay=True, dir_okay=False, resolve_path=True))
 @click.option(
+    '--ida-ice-version', '-v', help='Text string for the IDA-ICE version to be '
+    'written into the IDM files. Valid options include "5.0", "5.1", and "5.2". '
+    'The input here can also include minor release numbers such '
+    'as "5.00003", "5.11001", etc.', type=str, default='5.2', show_default=True
+)
+@click.option(
     '--multiplier/--full-geometry', ' /-fg', help='Flag to note if the '
     'multipliers on each Building story will be passed along to the '
     'generated Room objects or if full geometry objects should be '
@@ -105,7 +111,7 @@ def translate():
     'of the translation. By default this will be printed out to stdout.',
     type=click.File('w'), default='-', show_default=True)
 def model_to_idm_cli(
-    model_file, project_info, template_idm,
+    model_file, project_info, template_idm, ida_ice_version,
     multiplier, plenum, wall_thickness, adjacency_distance,
     face_rename_format, subface_rename_format, name_decimal_count,
     include_units_in_name, output_file
@@ -121,7 +127,8 @@ def model_to_idm_cli(
         no_plenum = not plenum
         exclude_units_in_name = not include_units_in_name
         model_to_idm(
-            model_file, project_info, template_idm, full_geometry, no_plenum,
+            model_file, project_info, template_idm, ida_ice_version,
+            full_geometry, no_plenum,
             wall_thickness, adjacency_distance,
             face_rename_format, subface_rename_format, name_decimal_count,
             exclude_units_in_name, output_file
@@ -134,7 +141,8 @@ def model_to_idm_cli(
 
 
 def model_to_idm(
-    model_file, project_info=None, template_idm=None, full_geometry=False,
+    model_file, project_info=None, template_idm=None, ida_ice_version=5.2,
+    full_geometry=False,
     no_plenum=False, wall_thickness='0.4m', adjacency_distance='0.4m',
     face_rename_format='{parent.display_name} - {type} - {cardinal_abbrev}',
     subface_rename_format='{type}', name_decimal_count=None, exclude_units_in_name=False,
@@ -154,6 +162,10 @@ def model_to_idm(
             point for translation. When provided, content in the template IDM is
             preserved and matching or new data from the Dragonfly model is added or
             replaced without overwriting the template file. (Default: None).
+        ida_ice_version: Text string for the IDA-ICE version to be written into
+            the IDM files. Valid options include '5.0', '5.1', and '5.2'.
+            The input here can also include minor release numbers such
+            as '5.00003', '5.11001', etc.
         full_geometry: Boolean to note if the multipliers on each Building story
             will be passed along to the generated Honeybee Room objects or if
             full geometry objects should be written for each story in the
@@ -204,7 +216,7 @@ def model_to_idm(
             os.makedirs(folder)
         writer_model_to_idm(
             model, folder=folder, name=name, project_info=project_info,
-            template_idm=template_idm,
+            template_idm=template_idm, ida_ice_version=ida_ice_version,
             use_multiplier=multiplier, exclude_plenums=no_plenum,
             max_int_wall_thickness=wall_thickness,
             max_adjacent_sub_face_dist=adjacency_distance,
@@ -219,7 +231,7 @@ def model_to_idm(
             out_folder, out_file = os.path.split(output_file.name)
         idm_file = writer_model_to_idm(
             model, folder=out_folder, name=out_file, project_info=project_info,
-            template_idm=template_idm,
+            template_idm=template_idm, ida_ice_version=ida_ice_version,
             use_multiplier=multiplier, exclude_plenums=no_plenum,
             max_int_wall_thickness=wall_thickness,
             max_adjacent_sub_face_dist=adjacency_distance,

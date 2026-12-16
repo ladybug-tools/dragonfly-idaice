@@ -8,7 +8,8 @@ from honeybee_idaice.writer import model_to_idm as hb_model_to_idm
 
 
 def model_to_idm(
-    model, name=None, folder=None, project_info=None, template_idm=None,
+    model, name=None, folder=None, project_info=None,
+    template_idm=None, ida_ice_version='5.2',
     use_multiplier=True, exclude_plenums=False,
     max_int_wall_thickness=0.4, max_adjacent_sub_face_dist=0.4,
     face_rename_format='{parent.display_name} - {type} - {cardinal_abbrev}',
@@ -31,6 +32,10 @@ def model_to_idm(
             point for translation. When provided, content in the template IDM is
             preserved and matching or new data from the Dragonfly model is added or
             replaced without overwriting the template file. (Default: None).
+        ida_ice_version: Text string for the IDA-ICE version to be written into
+            the IDM files. Valid options include '5.0', '5.1', and '5.2'.
+            The input here can also include minor release numbers such
+            as '5.00003', '5.11001', etc. (Default: '5.2').
         use_multiplier: Boolean to note whether the multipliers on each Building
             story will be passed along to the Room objects or if full geometry
             objects should be written for each repeated story in the
@@ -99,5 +104,6 @@ def model_to_idm(
     return hb_model_to_idm(
         hb_model, folder, name, project_info=project_info, template_idm=template_idm,
         max_int_wall_thickness=max_int_wall_thickness,
-        max_adjacent_sub_face_dist=max_adjacent_sub_face_dist
+        max_adjacent_sub_face_dist=max_adjacent_sub_face_dist,
+        ida_ice_version=ida_ice_version
     )
